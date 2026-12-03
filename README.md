@@ -18,6 +18,7 @@ The key objectives include:
 - 🛠 **Modular Architecture**: Built with Python and highly modular, allowing easy customization.
 - 📡 **5G Base Station Simulation**: Simulates 5G base stations interacting with clients and network slices.
 - ⚙️ **Dynamic Resource Allocation**: Adaptive allocation of bandwidth, frequency, and computational resources.
+- 🧠 **Federated Reinforcement Learning**: PPO agents on each base station, aggregated with FedAvg, learn how to split resources across slices.
 - 📊 **Comprehensive Analytics**: Detailed performance metrics using real-time data from each slice.
 
 ## 🚀 Getting Started
@@ -34,8 +35,8 @@ To get started, you can clone the repository and set up your local environment. 
 1. Clone the repository:
 
     ```bash
-    git clone https://github.com/rohan-chandrashekar/5g-network-slicing-simulation.git
-    cd 5g-network-slicing-simulation
+    git clone https://github.com/Hariganesh2505/Network_slicing_and_dynamic_allocation.git
+    cd Network_slicing_and_dynamic_allocation
     ```
 
 2. Install the necessary dependencies:
@@ -44,15 +45,19 @@ To get started, you can clone the repository and set up your local environment. 
     pip install -r requirements.txt
     ```
 
-3. Run the main simulation script:
+3. Run the simulation:
 
     ```bash
-    python __main__.py
+    python -m slicesim
     ```
+
+    An example configuration is provided in `slicesim/example-input.yml`.
 
 ## 🧑‍💻 Project Structure
 
-Here's a breakdown of the main files and their roles:
+Here's a breakdown of the main folders and files:
+
+### `slicesim/` – the network simulator
 
 - **`BaseStation.py`**: Manages the simulation of 5G base stations and their interactions with clients.
 - **`Client.py`**: Defines the behavior of clients requesting services from the network slices.
@@ -63,6 +68,20 @@ Here's a breakdown of the main files and their roles:
 - **`Slice.py`**: Implements the core functionality of network slices, including creation and management.
 - **`Stats.py`**: Collects and analyzes performance data.
 - **`utils.py`**: Utility functions used across the project.
+- **`__main__.py`**: Entry point (`python -m slicesim`).
+
+### `federated_rl/` – federated reinforcement learning
+
+- **`ppo.py`** and **`model.py`**: PPO agent and its policy/value network.
+- **`client.py`** and **`server.py`**: Per-base-station learners and the aggregation server (FedAvg).
+- **`state_reward.py`**: State and reward definitions for slice allocation.
+- **`train_fedrl.py`** and **`test_fedrl.py`**: Training and evaluation scripts.
+- **`sample_dataset.py`**: Sample data for experiments.
+
+### Other folders
+
+- **`Outputs/`**: Saved logs and results from training and testing runs (`train_output.txt`, `test_output.txt`).
+- **`Plotting/`**: Scripts and assets for plotting results.
 
 ## 🌐 Network Slicing
 
@@ -86,7 +105,6 @@ The simulation focuses on several key performance indicators:
 
 Some potential areas of improvement and further exploration include:
 
-- 🧠 **AI-Driven Resource Allocation**: Use AI to optimize resource distribution.
 - 🌐 **Multi-Access Edge Computing (MEC)**: Explore edge computing to reduce latency further.
 - 🚀 **Scalability**: Enhance the scalability to simulate larger and more complex network environments.
 
